@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c140f" />
+    <title>EBRU — Geleneksel Türk Ebru Atölyesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Minimal Studio Bar -->
+      <header class="topbar" aria-label="Atölye kontrolleri">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-title">EBRU</span>
+          <span id="brand-sub" class="brand-sub">Atölye</span>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button class="lang-btn is-active" data-lang="tr" type="button">TR</button>
+            <button class="lang-btn" data-lang="en" type="button">EN</button>
+            <button class="lang-btn" data-lang="no" type="button">NO</button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-undo" class="icon-btn" title="Geri Al (Ctrl+Z)" aria-label="Geri Al" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 14 4 9l5-5" />
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+            </svg>
+            <span>Geri Al</span>
+          </button>
+
+          <button id="btn-battal" class="icon-btn" title="Geleneksel Battal Zemin At" aria-label="Battal Zemin At">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="10" r="3" />
+              <circle cx="16" cy="9" r="2.2" />
+              <circle cx="13" cy="16" r="2.8" />
+              <circle cx="18" cy="15" r="1.2" />
+            </svg>
+            <span>Battal</span>
+          </button>
+
+          <button id="btn-skim" class="icon-btn" title="Tekneyi Sıyır (Temizle)" aria-label="Tekneyi Sıyır">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h18" />
+              <path d="M5 8h14" />
+              <path d="M7 16h10" />
+            </svg>
+            <span>Sıyır</span>
+          </button>
+
+          <button id="btn-rain" class="icon-btn is-active" title="Yağmur Sesi Aç/Kapa" aria-label="Yağmur Sesi" aria-pressed="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+              <path d="M8 19v2M12 17v4M16 19v2" />
+            </svg>
+            <span>Yağmur</span>
+          </button>
+
+          <button id="btn-sound" class="icon-btn is-active" title="Atölye Sesleri" aria-label="Ses Aç/Kapa" aria-pressed="true">
+            <svg width="15" height="15" class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg width="15" height="15" class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+
+          <button id="btn-gallery" class="icon-btn" title="Atölye Galerisi" aria-label="Galeri">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <path d="m21 15-5-5L5 21" />
+            </svg>
+            <span>Galeri</span>
+            <span id="gallery-badge" class="badge" hidden>0</span>
+          </button>
+
+          <button id="btn-paper-lift" class="primary-btn" title="Kağıt Yatır ve Sıyır">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            <span>Kağıt Al</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Three.js Tekne Viewport -->
+      <main class="stage" aria-label="Ebru teknesi">
+        <div id="canvas-host" class="canvas-host"></div>
+
+        <!-- Subtle floating hint for first interaction -->
+        <div id="studio-hint" class="studio-hint" role="status">
+          Kaseden boya al, tekneye dokun veya fırçayı salla
+        </div>
+
+        <!-- WebGL fallback notice -->
+        <div id="webgl-error" class="webgl-error" hidden>
+          <h2>WebGL2 Gerekli</h2>
+          <p>Bu ebru atölyesi GPU hızlandırmalı WebGL2 gerektirir. Lütfen güncel bir tarayıcı ile açın.</p>
+        </div>
+      </main>
+
+      <!-- Tactile Lower Desk Shelf: Porcelain Pigment Dishes + Ox Gall + Tools -->
+      <section class="desk-shelf" aria-label="Boya kaseleri ve aletler">
+        <div class="shelf-inner">
+          <!-- 6 Porcelain Pigment Dishes -->
+          <div id="pigment-dishes" class="pigment-dishes" role="radiogroup" aria-label="Toprak boya kaseleri"></div>
+
+          <div class="shelf-divider" aria-hidden="true"></div>
+
+          <!-- Ox Gall (Öd) & Brush Charge Controls -->
+          <div class="control-cluster" aria-label="Öd ve kağıt ayarları">
+            <label class="tactile-slider" for="ox-gall-slider">
+              <div class="slider-head">
+                <span id="ox-gall-label" class="slider-label">Öd</span>
+                <span id="ox-gall-value" class="slider-val">%55</span>
+              </div>
+              <input id="ox-gall-slider" type="range" min="15" max="100" value="55" step="1" />
+            </label>
+
+            <div class="paper-pills" role="radiogroup" aria-label="Kağıt türü">
+              <button class="paper-pill is-active" data-paper="cream" title="Krem Ebru Kağıdı">Krem</button>
+              <button class="paper-pill" data-paper="aged" title="Eskitilmiş Aharlı Kağıt">Aharlı</button>
+              <button class="paper-pill" data-paper="cotton" title="İnce Pamuklu Kağıt">Pamuk</button>
+            </div>
+          </div>
+
+          <div class="shelf-divider" aria-hidden="true"></div>
+
+          <!-- 4 Traditional Tools -->
+          <div id="tool-rack" class="tool-rack" role="radiogroup" aria-label="Ebru aletleri">
+            <button class="tool-btn is-active" data-tool="brush" title="At Kılı Fırça (1) — Battal & Serpmeli">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 5 11 15" />
+                <path d="M11 15c-2.5.5-4.5 2.5-5 5 2.5-.5 4.5-2.5 5-5Z" fill="currentColor" fill-opacity="0.2" />
+                <circle cx="7" cy="9" r="1" fill="currentColor" />
+                <circle cx="10" cy="6" r="0.8" fill="currentColor" />
+              </svg>
+              <span>Fırça</span>
+            </button>
+
+            <button class="tool-btn" data-tool="biz" title="Biz (2) — Gelgit, Şal, Hatip & Çiçek">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 6 7 20" />
+                <path d="m7 20-2 3 3-2" />
+                <path d="M16 11c2 0 4 1.5 4 3.5" stroke-dasharray="2 2" />
+              </svg>
+              <span>Biz</span>
+            </button>
+
+            <button class="tool-btn" data-tool="comb" title="Tarak (3) — Taraklı Ebru">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 10h18" />
+                <path d="M7 10v9M11 10v9M15 10v9M19 10v9M23 10v9" />
+              </svg>
+              <span>Tarak</span>
+            </button>
+
+            <button class="tool-btn" data-tool="vortex" title="Kalın Biz / Girdap (4) — Bülbül Yuvası">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 14a1.5 1.5 0 1 0 1.5-1.5A3.5 3.5 0 0 0 12 16a5.5 5.5 0 0 0 5.5 5.5A7.5 7.5 0 0 0 21.5 8a9 9 0 0 0-12.5 2" />
+              </svg>
+              <span>Girdap</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Drying / Print Preview Modal (appears after 3D Paper Peel completes) -->
+      <div id="print-modal" class="modal-backdrop" hidden>
+        <div class="modal-card print-card" role="dialog" aria-modal="true" aria-labelledby="print-title">
+          <div class="modal-header">
+            <div>
+              <h2 id="print-title">Kağıt Alındı</h2>
+              <p id="drying-status" class="drying-status">Kağıt kuruyor — ıslak parıltı matlaşıyor…</p>
+            </div>
+            <button id="btn-close-print" class="icon-btn" aria-label="Kapat">✕</button>
+          </div>
+
+          <div class="print-preview-frame">
+            <canvas id="print-preview-canvas"></canvas>
+            <div id="print-sheen" class="print-sheen" aria-hidden="true"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-continue-tray" class="icon-btn">Tekneye Dön</button>
+            <div class="modal-footer-right">
+              <button id="btn-save-gallery" class="icon-btn">Galeriye Kaydet</button>
+              <button id="btn-download-png" class="primary-btn">PNG İndir (2K)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Local Studio Gallery Modal -->
+      <div id="gallery-modal" class="modal-backdrop" hidden>
+        <div class="modal-card gallery-card" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+          <div class="modal-header">
+            <div>
+              <h2 id="gallery-title">Atölye Galerisi</h2>
+              <p id="gallery-subtitle" class="drying-status">Bu tarayıcıda saklanan ebru baskıların</p>
+            </div>
+            <button id="btn-close-gallery" class="icon-btn" aria-label="Kapat">✕</button>
+          </div>
+
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

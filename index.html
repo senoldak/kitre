@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/style.css" />
@@ -132,9 +132,9 @@
             </label>
 
             <div class="paper-pills" role="radiogroup" aria-label="Kağıt türü">
-              <button class="paper-pill is-active" data-paper="cream" title="Krem Ebru Kağıdı">Krem</button>
-              <button class="paper-pill" data-paper="aged" title="Eskitilmiş Aharlı Kağıt">Aharlı</button>
-              <button class="paper-pill" data-paper="cotton" title="İnce Pamuklu Kağıt">Pamuk</button>
+              <button class="paper-pill is-active" data-paper="cream" type="button" role="radio" aria-checked="true" title="Krem Ebru Kağıdı">Krem</button>
+              <button class="paper-pill" data-paper="aged" type="button" role="radio" aria-checked="false" title="Eskitilmiş Aharlı Kağıt">Aharlı</button>
+              <button class="paper-pill" data-paper="cotton" type="button" role="radio" aria-checked="false" title="İnce Pamuklu Kağıt">Pamuk</button>
             </div>
           </div>
 
@@ -142,7 +142,7 @@
 
           <!-- 4 Traditional Tools -->
           <div id="tool-rack" class="tool-rack" role="radiogroup" aria-label="Ebru aletleri">
-            <button class="tool-btn is-active" data-tool="brush" title="At Kılı Fırça (1) — Battal & Serpmeli">
+            <button class="tool-btn is-active" data-tool="brush" type="button" role="radio" aria-checked="true" title="At Kılı Fırça (1) — Battal & Serpmeli">
               <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 5 11 15" />
                 <path d="M11 15c-2.5.5-4.5 2.5-5 5 2.5-.5 4.5-2.5 5-5Z" fill="currentColor" fill-opacity="0.2" />
@@ -152,7 +152,7 @@
               <span>Fırça</span>
             </button>
 
-            <button class="tool-btn" data-tool="biz" title="Biz (2) — Gelgit, Şal, Hatip & Çiçek">
+            <button class="tool-btn" data-tool="biz" type="button" role="radio" aria-checked="false" title="Biz (2) — Gelgit, Şal, Hatip & Çiçek">
               <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 6 7 20" />
                 <path d="m7 20-2 3 3-2" />
@@ -161,7 +161,7 @@
               <span>Biz</span>
             </button>
 
-            <button class="tool-btn" data-tool="comb" title="Tarak (3) — Taraklı Ebru">
+            <button class="tool-btn" data-tool="comb" type="button" role="radio" aria-checked="false" title="Tarak (3) — Taraklı Ebru">
               <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 10h18" />
                 <path d="M7 10v9M11 10v9M15 10v9M19 10v9M23 10v9" />
@@ -169,7 +169,7 @@
               <span>Tarak</span>
             </button>
 
-            <button class="tool-btn" data-tool="vortex" title="Kalın Biz / Girdap (4) — Bülbül Yuvası">
+            <button class="tool-btn" data-tool="vortex" type="button" role="radio" aria-checked="false" title="Kalın Biz / Girdap (4) — Bülbül Yuvası">
               <svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 14a1.5 1.5 0 1 0 1.5-1.5A3.5 3.5 0 0 0 12 16a5.5 5.5 0 0 0 5.5 5.5A7.5 7.5 0 0 0 21.5 8a9 9 0 0 0-12.5 2" />
               </svg>

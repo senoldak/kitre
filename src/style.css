@@ -9,11 +9,23 @@
   --ink-muted: #b8a48c;
   --accent-brass: #d4a65a;
   --accent-indigo: #396296;
+  --paper-cream: #f4ede0;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
+}
+
+::selection {
+  background: rgba(212, 166, 90, 0.34);
+  color: var(--ink-primary);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: 2px;
 }
 
 *,
@@ -224,9 +236,10 @@ body {
   padding: 0 5px;
   border-radius: 999px;
   background: var(--accent-brass);
-  color: #fff;
+  color: #19120c;
   font-size: 0.7rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── Main Three.js Tekne Stage ──────────────────────────────────────────── */
@@ -261,12 +274,14 @@ body {
   transform: translateX(-50%);
   padding: 7px 16px;
   border-radius: 999px;
-  background: rgba(38, 31, 24, 0.72);
-  color: #f7f3eb;
-  font-size: 0.79rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-shelf);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
   letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(8, 5, 3, 0.42);
   pointer-events: none;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
   transition: opacity 500ms ease, transform 500ms ease;
 }
 
@@ -438,16 +453,22 @@ body {
 
 .paper-pill {
   flex: 1;
-  height: 24px;
-  padding: 0 7px;
+  height: 28px;
+  padding: 0 8px;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
   background: rgba(44, 32, 22, 0.65);
   color: var(--ink-muted);
-  font-size: 0.69rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 500;
   cursor: pointer;
   transition: all 150ms ease;
+}
+
+.paper-pill:hover:not(.is-active) {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
 }
 
 .paper-pill.is-active {
@@ -559,8 +580,8 @@ body {
   margin: 0 auto;
   border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 14px 36px rgba(32, 24, 16, 0.18);
-  background: #f5efe3;
+  box-shadow: 0 14px 36px rgba(12, 8, 5, 0.36);
+  background: var(--paper-cream);
 }
 
 .print-preview-frame canvas {
@@ -609,6 +630,17 @@ body {
   gap: 14px;
   overflow-y: auto;
   padding: 4px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 166, 90, 0.38) transparent;
+}
+
+.gallery-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gallery-grid::-webkit-scrollbar-thumb {
+  background: rgba(212, 166, 90, 0.38);
+  border-radius: 999px;
 }
 
 .gallery-empty {
@@ -661,7 +693,25 @@ body {
 }
 
 .gallery-mini-btn:hover {
-  background: rgba(65, 52, 38, 0.06);
+  background: rgba(235, 198, 142, 0.14);
+  border-color: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print-sheen {
+    transition-duration: 0.4s;
+  }
+
+  .studio-hint,
+  .icon-btn,
+  .primary-btn,
+  .dish-btn,
+  .dish-canvas,
+  .tool-btn,
+  .paper-pill,
+  .lang-btn {
+    transition-duration: 0.08s;
+  }
 }
 
 /* ── Responsive Adjustments for Laptop, Tablet & Mobile ────────────────── */

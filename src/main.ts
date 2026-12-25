@@ -337,7 +337,9 @@ function bootstrap(): void {
       activePaper = p;
       studio.setPaperType(p);
       for (const other of paperPills) {
-        other.classList.toggle('is-active', other === pill);
+        const selected = other === pill;
+        other.classList.toggle('is-active', selected);
+        other.setAttribute('aria-checked', String(selected));
       }
     });
   }
@@ -486,8 +488,10 @@ function bootstrap(): void {
       card.className = 'gallery-item';
 
       const paperName = t().papers[item.paperType]?.full ?? PAPERS[item.paperType]?.name ?? 'Ebru';
+      const safeThumb = item.thumbUrl.startsWith('data:image/') ? item.thumbUrl : '';
+      const safeData = item.dataUrl.startsWith('data:image/') ? item.dataUrl : '';
       const img = document.createElement('img');
-      img.src = item.thumbUrl;
+      if (safeThumb) img.src = safeThumb;
       img.alt = paperName;
 
       const meta = document.createElement('div');
@@ -511,9 +515,10 @@ function bootstrap(): void {
       dlBtn.className = 'gallery-mini-btn';
       dlBtn.textContent = t().download;
       dlBtn.addEventListener('click', () => {
+        if (!safeData) return;
         const a = document.createElement('a');
         a.download = `${item.id}.png`;
-        a.href = item.dataUrl;
+        a.href = safeData;
         a.click();
       });
 

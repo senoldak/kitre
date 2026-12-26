@@ -37,6 +37,7 @@ export interface LocaleStrings {
   galleryEmpty: string;
   download: string;
   delete: string;
+  close: string;
   dateLocale: string;
   dishTitleSuffix: string;
   papers: Record<PaperType, { short: string; full: string }>;
@@ -80,6 +81,7 @@ export const LOCALES: Record<Lang, LocaleStrings> = {
     galleryEmpty: 'Henüz kaydedilmiş ebru baskısı yok. "Kağıt Al" ile ilk baskını oluşturabilirsin.',
     download: 'İndir',
     delete: 'Sil',
+    close: 'Kapat',
     dateLocale: 'tr-TR',
     dishTitleSuffix: 'Batır veya kenarına sıyır',
     papers: {
@@ -138,6 +140,7 @@ export const LOCALES: Record<Lang, LocaleStrings> = {
     galleryEmpty: 'No saved prints yet. Use "Pull Print" to lift your first sheet.',
     download: 'Download',
     delete: 'Delete',
+    close: 'Close',
     dateLocale: 'en-US',
     dishTitleSuffix: 'Dip or wipe on rim',
     papers: {
@@ -196,6 +199,7 @@ export const LOCALES: Record<Lang, LocaleStrings> = {
     galleryEmpty: 'Ingen lagrede trykk ennå. Bruk «Ta trykk» for å løfte ditt første ark.',
     download: 'Last ned',
     delete: 'Slett',
+    close: 'Lukk',
     dateLocale: 'nb-NO',
     dishTitleSuffix: 'Dypp eller stryk mot kanten',
     papers: {

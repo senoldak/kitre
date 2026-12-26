@@ -714,6 +714,42 @@ body {
   }
 }
 
+/* Comfortable touch targets on phones & tablets (coarse pointer) */
+@media (pointer: coarse) {
+  .icon-btn,
+  .primary-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .lang-btn {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 6px 10px;
+  }
+
+  .paper-pill {
+    min-height: 40px;
+    padding: 0 10px;
+  }
+
+  .gallery-mini-btn {
+    min-height: 38px;
+    padding: 6px 12px;
+  }
+
+  .tactile-slider input[type='range']::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (hover: none) {
+  .dish-btn:hover {
+    transform: none;
+  }
+}
+
 /* ── Responsive Adjustments for Laptop, Tablet & Mobile ────────────────── */
 @media (max-width: 1180px) {
   .topbar {

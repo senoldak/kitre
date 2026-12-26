@@ -82,6 +82,27 @@ function bootstrap(): void {
   let splatterAccum = 0;
   let dryingTimer = 0;
   let currentPrintSaved = false;
+  let lastFocusedEl: HTMLElement | null = null;
+
+  const getActiveModal = (): HTMLElement | null => {
+    if (!printModal.hidden) return printModal;
+    if (!galleryModal.hidden) return galleryModal;
+    return null;
+  };
+
+  const rememberFocusAndEnter = (modal: HTMLElement, initialFocus: HTMLElement) => {
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    requestAnimationFrame(() => {
+      if (!modal.hidden) initialFocus.focus();
+    });
+  };
+
+  const restoreFocus = () => {
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
+  };
 
   const audio = new FoleyAudio();
   const gallery = new GalleryStore();
@@ -409,8 +430,11 @@ function bootstrap(): void {
     // Reset wet-to-dry sheen animation
     printSheen.classList.remove('is-dry');
     const paperFullName = t().papers[activePaper].full;
+    printPreviewCanvas.setAttribute('role', 'img');
+    printPreviewCanvas.setAttribute('aria-label', paperFullName);
     dryingStatus.textContent = t().dryingInProgress(paperFullName);
     printModal.hidden = false;
+    rememberFocusAndEnter(printModal, btnDownloadPng);
 
     clearTimeout(dryingTimer);
     requestAnimationFrame(() => {
@@ -425,8 +449,10 @@ function bootstrap(): void {
   };
 
   const closePrintPreview = () => {
+    if (printModal.hidden) return;
     clearTimeout(dryingTimer);
     printModal.hidden = true;
+    restoreFocus();
   };
 
   btnClosePrint.addEventListener('click', closePrintPreview);
@@ -539,28 +565,55 @@ function bootstrap(): void {
 
   btnGallery.addEventListener('click', async () => {
     galleryModal.hidden = false;
+    rememberFocusAndEnter(galleryModal, btnCloseGallery);
     await renderGallery();
   });
 
-  btnCloseGallery.addEventListener('click', () => {
+  const closeGallery = () => {
+    if (galleryModal.hidden) return;
     galleryModal.hidden = true;
-  });
+    restoreFocus();
+  };
+
+  btnCloseGallery.addEventListener('click', closeGallery);
 
   // Backdrop click to close modals
   printModal.addEventListener('click', (e) => {
     if (e.target === printModal) closePrintPreview();
   });
   galleryModal.addEventListener('click', (e) => {
-    if (e.target === galleryModal) galleryModal.hidden = true;
+    if (e.target === galleryModal) closeGallery();
   });
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts + accessible focus trap inside active modal
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closePrintPreview();
-      galleryModal.hidden = true;
+    const activeModal = getActiveModal();
+    if (e.key === 'Tab' && activeModal) {
+      const focusables = Array.from(
+        activeModal.querySelectorAll<HTMLElement>(
+          'button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+      if (focusables.length > 0) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
       return;
     }
+
+    if (e.key === 'Escape') {
+      closePrintPreview();
+      closeGallery();
+      return;
+    }
+    if (activeModal) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       e.preventDefault();
       if (studio.marbling.undo()) syncUndoButton();
@@ -630,12 +683,14 @@ function bootstrap(): void {
     pigmentTray.setLabels(s.pigments, s.dishTitleSuffix);
 
     printTitle.textContent = s.printTitle;
+    btnClosePrint.setAttribute('aria-label', s.close);
     btnContinueTray.textContent = s.backToTray;
     btnSaveGallery.textContent = currentPrintSaved ? s.savedCheck : s.saveToGallery;
     btnDownloadPng.textContent = s.downloadPng;
 
     galleryTitle.textContent = s.galleryHeading;
     gallerySubtitle.textContent = s.gallerySubtitle;
+    btnCloseGallery.setAttribute('aria-label', s.close);
 
     for (const lb of langButtons) {
       lb.classList.toggle('is-active', lb.dataset.lang === lang);
